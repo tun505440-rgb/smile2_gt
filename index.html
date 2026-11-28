@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Winter Special For You ❄️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Quicksand:wght@500;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Padauk', 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #2e1065 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Snowfall Animation */
+  .snowflake {
+    position: fixed;
+    top: -10px;
+    color: #e0f2fe;
+    font-size: 1em;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* Main Card Container */
+  .card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 28px 22px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    position: relative;
+    transition: all 0.4s ease;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Anime Artwork Frame */
+  .anime-box {
+    width: 185px;
+    height: 185px;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid rgba(244, 114, 182, 0.6);
+    box-shadow: 0 8px 25px rgba(244, 114, 182, 0.35);
+    background: #1e1b4b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .anime-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  h1, h2 {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    color: #fdf2f8;
+    text-shadow: 0 2px 10px rgba(244, 114, 182, 0.4);
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #e2e8f0;
+    margin-bottom: 22px;
+  }
+
+  .page-badge {
+    display: inline-block;
+    background: rgba(244, 114, 182, 0.25);
+    color: #fbcfe8;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+    border: 1px solid rgba(244, 114, 182, 0.4);
+  }
+
+  /* Buttons */
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    min-height: 52px;
+    align-items: center;
+    position: relative;
+  }
+
+  button {
+    font-family: 'Padauk', 'Quicksand', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+  }
+
+  .btn-primary, .btn-yes {
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    color: white;
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45);
+  }
+
+  .btn-primary:hover, .btn-yes:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.65);
+  }
+
+  .btn-no {
+    background: rgba(255, 255, 255, 0.15);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 999;
+  }
+
+  /* Loading Bar */
+  .loader-wrap {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 18px 0 10px;
+  }
+
+  .loader-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #f472b6);
+    border-radius: 999px;
+    transition: width 0.15s linear;
+  }
+
+  .loading-percent {
+    font-size: 0.95rem;
+    color: #bae6fd;
+    font-weight: bold;
+  }
+
+  /* Toast message when No button runs */
+  .tease-msg {
+    font-size: 0.88rem;
+    color: #f9a8d4;
+    min-height: 22px;
+    margin-top: 12px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+  <!-- 1. INTRO SCREEN -->
+  <div class="screen active" id="screen-intro">
+    <div class="anime-box">
+      <!-- ကိုယ်ပိုင်ပုံထည့်ချင်ရင် အောက်က svg ကိုဖျက်ပြီး <img src="intro.jpg"> လို့ပြောင်းရေးပါ -->
+      <svg viewBox="0 0 200 200" width="185" height="185">
+        <defs>
+          <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#312e81"/>
+            <stop offset="100%" stop-color="#831843"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#bg1)"/>
+        <circle cx="100" cy="85" r="45" fill="#fde68a" opacity="0.2"/>
+        <path d="M55 95 C55 50, 145 50, 145 95 L150 155 L50 155 Z" fill="#1e1b4b"/>
+        <circle cx="100" cy="95" r="36" fill="#ffedd5"/>
+        <path d="M64 90 Q75 62 100 60 Q125 62 136 90 Q122 76 112 86 Q100 72 88 86 Q78 76 64 90 Z" fill="#1e1b4b"/>
+        <ellipse cx="78" cy="103" rx="6" ry="3.5" fill="#fb7185" opacity="0.7"/>
+        <ellipse cx="122" cy="103" rx="6" ry="3.5" fill="#fb7185" opacity="0.7"/>
+        <ellipse cx="83" cy="95" rx="5" ry="7" fill="#312e81"/>
+        <circle cx="81" cy="92" r="2" fill="#fff"/>
+        <ellipse cx="117" cy="95" rx="5" ry="7" fill="#312e81"/>
+        <circle cx="115" cy="92" r="2" fill="#fff"/>
+        <path d="M94 108 Q100 114 106 108" stroke="#be123c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="66" y="126" width="68" height="22" rx="10" fill="#f43f5e"/>
+        <rect x="110" y="138" width="18" height="42" rx="6" fill="#e11d48"/>
+        <text x="25" y="42" fill="#bae6fd" font-size="18">❄</text>
+        <text x="158" y="48" fill="#fbcfe8" font-size="16">✨</text>
+        <text x="30" y="165" fill="#bae6fd" font-size="14">❄</text>
+      </svg>
+    </div>
+    <h1>ဆောင်းရာသီလေး ရောက်လာပြီနော် ❄️</h1>
+    <p>ရာသီဥတုလေးက အေးလာပြီဆိုတော့ မင်းအတွက် အထူးပြင်ဆင်ထားတဲ့ စာလေးတစ်စောင် ရှိတယ်... ဖတ်ကြည့်မလား?</p>
+    <div class="btn-group">
+      <button class="btn-primary" onclick="startLoading()">ဖွင့်ကြည့်မယ် 💌</button>
+    </div>
+  </div>
+
+  <!-- 2. LOADING SCREEN -->
+  <div class="screen" id="screen-loading">
+    <div class="anime-box">
+      <svg viewBox="0 0 200 200" width="185" height="185">
+        <rect width="200" height="200" fill="#1e1b4b"/>
+        <rect x="62" y="95" width="76" height="62" rx="14" fill="#f472b6"/>
+        <path d="M138 108 C158 108, 158 142, 138 142" stroke="#f472b6" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <ellipse cx="100" cy="97" rx="34" ry="8" fill="#78350f"/>
+        <text x="88" y="65" fill="#fda4af" font-size="26">💗</text>
+        <text x="65" y="45" fill="#bae6fd" font-size="16">❄</text>
+        <text x="125" y="45" fill="#bae6fd" font-size="16">❄</text>
+      </svg>
+    </div>
+    <h2>နွေးနွေးထွေးထွေးလေး ပြင်ဆင်နေတယ်... ☕</h2>
+    <p style="margin-bottom: 8px;">မင်းအတွက် အနွေးဓာတ်လေးတွေ ထည့်ပေးနေတာ ခဏလေးစောင့်နော်</p>
+    <div class="loader-wrap">
+      <div class="loader-bar" id="loaderBar"></div>
+    </div>
+    <div class="loading-percent" id="loadingText">0%</div>
+  </div>
+
+  <!-- 3. HOME 6 PAGES -->
+  <div class="screen" id="screen-home">
+    <div class="page-badge" id="pageBadge">Page 1 / 6</div>
+    <div class="anime-box" id="homeAnimeBox"></div>
+    <h2 id="homeTitle"></h2>
+    <p id="homeQuestion"></p>
+    <div class="btn-group" id="btnGroup">
+      <button class="btn-yes" id="yesBtn" onclick="nextPage()">Yes 💖</button>
+      <button class="btn-no" id="noBtn">No 🙈</button>
+    </div>
+    <div class="tease-msg" id="teaseMsg"></div>
+  </div>
+
+  <!-- 4. FINAL SCREEN -->
+  <div class="screen" id="screen-final">
+    <div class="anime-box">
+      <svg viewBox="0 0 200 200" width="185" height="185">
+        <defs>
+          <linearGradient id="bgFinal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#4c1d95"/>
+            <stop offset="100%" stop-color="#be185d"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#bgFinal)"/>
+        <text x="100" y="95" text-anchor="middle" font-size="58">🧣💑</text>
+        <text x="100" y="145" text-anchor="middle" fill="#fbcfe8" font-size="18" font-weight="bold">Stay Warm Always</text>
+        <text x="32" y="45" fill="#fff" font-size="18">❄️</text>
+        <text x="155" y="45" fill="#fff" font-size="18">❄️</text>
+      </svg>
+    </div>
+    <h2>ရေးး! အဖြေအားလုံးက Yes ချည်းပဲ 🥰</h2>
+    <p>ဆောင်းတွင်းကြီး အေးနေပေမယ့် ကိုယ့်ရင်ခွင်က မင်းအတွက် အမြဲတမ်း နွေးထွေးနေမှာပါ။ အနွေးထည် ထူထူဝတ်နော် ချစ်တယ် ❤️</p>
+    <div class="btn-group">
+      <button class="btn-primary" onclick="restartAll()">အစကနေ ပြန်ကြည့်မယ် 🔄</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function createSnowflakes() {
+    const symbols = ['❄', '❅', '❆', '•'];
+    for (let i = 0; i < 28; i++) {
+      const snow = document.createElement('div');
+      snow.className = 'snowflake';
+      snow.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.animationDuration = (Math.random() * 5 + 4) + 's';
+      snow.style.animationDelay = (Math.random() * 5) + 's';
+      snow.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      document.body.appendChild(snow);
+    }
+  }
+  createSnowflakes();
+
+  const pages = [
+    {
+      title: "မေးခွန်း (၁) ❄️",
+      question: "အခုတလော ဆောင်းအေးနေပြီဆိုတော့ ညဘက်အိပ်ရင် စောင်သေချာခြုံအိပ်ရဲ့လား?",
+      yesText: "ခြုံပါတယ်ရှင့် 🥰",
+      noText: "မခြုံဘူး 😜",
+      tease: "ဟိတ်! အအေးမိမယ်လေ ခြုံအိပ်ပါဆို 😤",
+      art: `<svg viewBox="0 0 200 200" width="185" height="185">
+              <rect width="200" height="200" fill="#1e293b"/>
+              <circle cx="100" cy="95" r="40" fill="#ffedd5"/>
+              <path d="M55 110 Q100 85 145 110 L155 180 L45 180 Z" fill="#38bdf8"/>
+              <path d="M62 88 Q100 55 138 88" fill="#312e81"/>
+              <path d="M80 95 Q85 100 90 95" stroke="#1e1b4b" stroke-width="3" fill="none"/>
+              <path d="M110 95 Q115 100 120 95" stroke="#1e1b4b" stroke-width="3" fill="none"/>
+              <text x="135" y="65" fill="#bae6fd" font-size="22">💤</text>
+            </svg>`
+    },
+    {
+      title: "မေးခွန်း (၂) 🧣",
+      question: "အပြင်သွားရင်ရော အနွေးထည်လေး ဝတ်သွားဖို့ ကိုယ်မှာတာ နားထောင်မှာလား?",
+      yesText: "နားထောင်မှာပေါ့ 💖",
+      noText: "မဝတ်ချင်ပါဘူး 🙈",
+      tease: "မရဘူးနော် ဝတ်ကိုဝတ်ရမယ်! 🧥",
+      art: `<svg viewBox="0 0 200 200" width="185" height="185">
+              <rect width="200" height="200" fill="#312e81"/>
+              <circle cx="100" cy="88" r="35" fill="#ffedd5"/>
+              <path d="M65 82 Q100 48 135 82" fill="#4c1d95"/>
+              <circle cx="87" cy="88" r="5" fill="#1e1b4b"/>
+              <circle cx="113" cy="88" r="5" fill="#1e1b4b"/>
+              <path d="M93 102 Q100 108 107 102" stroke="#e11d48" stroke-width="2.5" fill="none"/>
+              <rect x="64" y="120" width="72" height="24" rx="12" fill="#fb7185"/>
+              <text x="30" y="55" fill="#fde047" font-size="20">✨</text>
+            </svg>`
+    },
+    {
+      title: "မေးခွန်း (၃) ☕",
+      question: "ဒီလိုအေးစိမ့်စိမ့် ဆောင်းမနက်ခင်းလေးမှာ ကိုယ်နဲ့အတူ ကော်ဖီပူပူလေး အတူသောက်ချင်လား?",
+      yesText: "သောက်ချင်တာပေါ့ ☕",
+      noText: "မသောက်ချင်ဘူး 😝",
+      tease: "ကိုယ်ကိုယ်တိုင် ဖျော်တိုက်မှာနော် Yes ပဲနှိပ်! 🥺",
+      art: `<svg viewBox="0 0 200 200" width="185" height="185">
+              <rect width="200" height="200" fill="#3b0764"/>
+              <text x="100" y="112" text-anchor="middle" font-size="72">☕</text>
+              <text x="100" y="55" text-anchor="middle" fill="#f472b6" font-size="24">💕</text>
+            </svg>`
+    },
+    {
+      title: "မေးခွန်း (၄) ❄️",
+      question: "ရာသီဥတုက အရမ်းအေးနေပေမယ့် ကိုယ့်ရဲ့ ဂရုစိုက်မှုလေးတွေကြောင့် ရင်ထဲနွေးသွားရဲ့လား?",
+      yesText: "အရမ်းနွေးသွားတယ် 💓",
+      noText: "မနွေးပါဘူး 🥶",
+      tease: "ညာနေတာ ပါးလေးတွေ ရဲနေတာ သိတယ်နော် 😆",
+      art: `<svg viewBox="0 0 200 200" width="185" height="185">
+              <rect width="200" height="200" fill="#1e1b4b"/>
+              <text x="100" y="115" text-anchor="middle" font-size="75">💖</text>
+              <text x="45" y="60" fill="#bae6fd" font-size="20">❄️</text>
+              <text x="145" y="150" fill="#bae6fd" font-size="20">❄️</text>
+            </svg>`
+    },
+    {
+      title: "မေးခွန်း (၅) 🧤",
+      question: "လက်ဖျားလေးတွေ အေးနေရင် ကိုယ့်လက်ကို တင်းတင်းလေး ဆုပ်ကိုင်ထားခွင့် ပေးမလား?",
+      yesText: "ပေးမှာပေါ့ 🤝❤️",
+      noText: "မပေးဘူး 🏃‍♀️",
+      tease: "No ခလုတ်တောင် မင်းဘက်မှာ မရှိဘူး ပြေးပြီ! 😂",
+      art: `<svg viewBox="0 0 200 200" width="185" height="185">
+              <rect width="200" height="200" fill="#4c0519"/>
+              <text x="100" y="115" text-anchor="middle" font-size="70">🫶</text>
+              <text x="100" y="55" text-anchor="middle" fill="#fda4af" font-size="20">✨ Warm Hands ✨</text>
+            </svg>`
+    },
+    {
+      title: "နောက်ဆုံးမေးခွန်း (၆) 💌",
+      question: "ဒီဆောင်းရာသီကစပြီး နောင်နှစ်ပေါင်းများစွာတိုင် ကိုယ့်ဘေးနားမှာပဲ အမြဲရှိနေပေးမလား?",
+      yesText: "အမြဲရှိနေပေးမယ် 💍💖",
+      noText: "စဉ်းစားဦးမယ် 🤔",
+      tease: "စဉ်းစားစရာမလိုဘူး Yes ကိုပဲ နှိပ်လိုက်တော့ 😘",
+      art: `<svg viewBox="0 0 200 200" width="185" height="185">
+              <rect width="200" height="200" fill="#2e1065"/>
+              <text x="100" y="115" text-anchor="middle" font-size="72">🥰</text>
+              <text x="45" y="55" fill="#f472b6" font-size="22">💗</text>
+              <text x="145" y="55" fill="#f472b6" font-size="22">💗</text>
+            </svg>`
+    }
+  ];
+
+  let currentPage = 0;
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function startLoading() {
+    showScreen('screen-loading');
+    let progress = 0;
+    const bar = document.getElementById('loaderBar');
+    const txt = document.getElementById('loadingText');
+
+    const interval = setInterval(() => {
+      progress += Math.floor(Math.random() * 12) + 5;
+      if (progress >= 100) {
+        progress = 100;
+        bar.style.width = '100%';
+        txt.innerText = '100% - Ready! ❄️';
+        clearInterval(interval);
+        setTimeout(() => {
+          currentPage = 0;
+          renderHomePage();
+          showScreen('screen-home');
+        }, 450);
+      } else {
+        bar.style.width = progress + '%';
+        txt.innerText = progress + '%';
+      }
+    }, 180);
+  }
+
+  function resetNoButton() {
+    const noBtn = document.getElementById('noBtn');
+    noBtn.style.position = 'static';
+    noBtn.style.left = 'auto';
+    noBtn.style.top = 'auto';
+  }
+
+  function renderHomePage() {
+    resetNoButton();
+    const data = pages[currentPage];
+    document.getElementById('pageBadge').innerText = `Page ${currentPage + 1} / ${pages.length}`;
+    document.getElementById('homeAnimeBox').innerHTML = data.art;
+    document.getElementById('homeTitle').innerText = data.title;
+    document.getElementById('homeQuestion').innerText = data.question;
+    document.getElementById('yesBtn').innerText = data.yesText;
+    document.getElementById('noBtn').innerText = data.noText;
+    document.getElementById('teaseMsg').innerText = '';
+  }
+
+  const noBtn = document.getElementById('noBtn');
+  function moveNoButton(e) {
+    if (e) e.preventDefault();
+    const data = pages[currentPage];
+    document.getElementById('teaseMsg').innerText = data.tease;
+
+    noBtn.style.position = 'fixed';
+    const btnWidth = noBtn.offsetWidth || 100;
+    const btnHeight = noBtn.offsetHeight || 44;
+
+    const maxX = window.innerWidth - btnWidth - 20;
+    const maxY = window.innerHeight - btnHeight - 20;
+
+    const randomX = Math.max(15, Math.floor(Math.random() * maxX));
+    const randomY = Math.max(15, Math.floor(Math.random() * maxY));
+
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+  }
+
+  noBtn.addEventListener('mouseover', moveNoButton);
+  noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+  noBtn.addEventListener('click', moveNoButton);
+
+  function nextPage() {
+    currentPage++;
+    if (currentPage < pages.length) {
+      renderHomePage();
+    } else {
+      resetNoButton();
+      showScreen('screen-final');
+    }
+  }
+
+  function restartAll() {
+    currentPage = 0;
+    resetNoButton();
+    showScreen('screen-intro');
+  }
+</script>
+</body>
+          </html>
+  
